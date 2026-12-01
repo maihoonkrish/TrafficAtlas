@@ -1,0 +1,68 @@
+{
+  "city": "Los Angeles",
+  "unit": "mph",
+  "metric": "Speed",
+  "minutes": 5,
+  "timezone": "America/Los_Angeles",
+  "source": "Los-loop (T-GCN), derived from METR-LA",
+  "sourceUrl": "https://github.com/lehaifeng/T-GCN/blob/master/data/los_speed.csv",
+  "quality": "The source fills missing sensor readings by linear interpolation. The published file does not identify those timestamps.",
+  "roads": [
+    {
+      "id": "773869",
+      "name": "SR-134 · Burbank",
+      "route": "ca134",
+      "lat": 34.15497,
+      "lon": -118.31829
+    },
+    {
+      "id": "767541",
+      "name": "SR-2 · Glassell Park",
+      "route": "ca002",
+      "lat": 34.11621,
+      "lon": -118.23799
+    },
+    {
+      "id": "769953",
+      "name": "I-210 · La Cañada Flintridge",
+      "route": "i210",
+      "lat": 34.20672,
+      "lon": -118.19992
+    },
+    {
+      "id": "716960",
+      "name": "I-5 · Atwater Village",
+      "route": "i005",
+      "lat": 34.12121,
+      "lon": -118.27164
+    },
+    {
+      "id": "717804",
+      "name": "I-405 · Sepulveda Pass",
+      "route": "i405",
+      "lat": 34.09478,
+      "lon": -118.47605
+    },
+    {
+      "id": "773012",
+      "name": "SR-110 · Arroyo Seco",
+      "route": "ca110",
+      "lat": 34.0839,
+      "lon": -118.22086
+    },
+    {
+      "id": "764424",
+      "name": "SR-170 · North Hollywood",
+      "route": "ca170",
+      "lat": 34.17878,
+      "lon": -118.39469
+    },
+    {
+      "id": "769388",
+      "name": "US-101 · Hollywood",
+      "route": "us101",
+      "lat": 34.11027,
+      "lon": -118.33441
+    }
+  ]
+}

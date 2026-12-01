@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+test('local HTTP entry point serves UI, archive, forecast and method responses', {timeout:10000},async t=>{
+  const child=spawn(process.execPath,['scripts/serve.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','pipe']});
+  const exited=once(child,'exit');
+  t.after(async()=>{child.kill();await exited});
+  const [message]=await Promise.race([once(child.stdout,'data'),exited.then(()=>{throw Error('Server exited before listening')})]);
+  const port=String(message).match(/localhost:(\d+)/)[1];
+  const call=(path,options)=>fetch('http://127.0.0.1:'+port+path,options);
+  for(const path of ['/','/app.js','/style.css','/api/network','/api/geography'])assert.equal((await call(path)).status,200);
+  const network=await (await call('/api/network')).json();
+  const road=network.roads[0].id;
+  const [time]=await (await call('/api/times?road='+road)).json();
+  const f=await (await call('/api/forecast?'+new URLSearchParams({road,time,h:'3'}))).json();
+  assert.equal(f.requestedModel,'auto');assert.equal(f.future.length,3);
+  assert.equal(f.status,f.leads[2].status);
+  assert.equal((await call('/api/network',{method:'POST'})).status,405);
+});

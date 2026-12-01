@@ -1,0 +1,14 @@
+{
+  "name": "traffic-atlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "validate": "node scripts/validate-artifact.mjs && node scripts/check.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run validate",
+    "test:ml": "python -B -m unittest discover -s tests -p test_training.py",
+    "test:all": "npm test && npm run test:ml"
+  }
+}

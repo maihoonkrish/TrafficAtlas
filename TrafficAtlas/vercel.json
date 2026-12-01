@@ -1,0 +1,1 @@
+{"buildCommand":"echo skip","outputDirectory":"public","rewrites":[{"source":"/(.*)","destination":"/api"}]}
